@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "xcode-tools": {
+      "type": "stdio",
+      "command": "xcrun",
+      "args": ["mcpbridge"]
+    },
+    "xcode-beta-tools": {
+      "type": "stdio",
+      "command": "xcrun",
+      "args": ["mcpbridge"],
+      "env": { "DEVELOPER_DIR": "/Applications/Xcode-beta.app/Contents/Developer" }
+    }
+  }
+}

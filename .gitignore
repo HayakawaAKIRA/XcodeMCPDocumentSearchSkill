@@ -1,0 +1,10 @@
+# 評価ループの作業ディレクトリ（内部のベンチマーク結果・ビューア出力）
+*-workspace/
+
+# ログ・OS生成物
+*.log
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
