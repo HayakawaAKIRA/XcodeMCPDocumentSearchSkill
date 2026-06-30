@@ -23,4 +23,5 @@ MCP の設定（正規版・Beta版）、スキルの導入、正規版/Beta版�
 ## 前提
 
 macOS ＋ Xcode 26.3 以降（`xcrun mcpbridge` 同梱）。`DocumentationSearch` 実行時は、使う系統の
-Xcode アプリ（正規版＝Xcode.app / Beta＝Xcode-beta.app）を起動しておくこと。
+Xcode アプリ（正規版＝Xcode.app / Beta＝Xcode-beta.app）で**何らかのプロジェクト（またはワークスペース）を開いておくこと**。
+アプリを起動しているだけでは `mcpbridge` がドキュメントに接続できないことがある。

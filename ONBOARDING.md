@@ -119,7 +119,7 @@ SwiftUIのNavigationStackの使い方を公式ドキュメントで調べて
 - 迷う場合はどちらで調べるか聞かれます
 - 回答には「どちらの世代のドキュメントに基づくか」が明記されます
 
-**重要**：使いたい系統に対応する Xcode アプリを**起動しておく**こと（正規版＝Xcode.app、Beta＝Xcode-beta.app）。`mcpbridge` は動作中の Xcode プロセスを介します。
+**重要**：使いたい系統に対応する Xcode アプリで**何らかのプロジェクト（またはワークスペース）を開いておく**こと（正規版＝Xcode.app、Beta＝Xcode-beta.app）。`mcpbridge` は動作中の Xcode プロセスを介するため、アプリを起動しているだけ（プロジェクト未オープン）ではドキュメントに接続できないことがあります。
 
 ---
 
@@ -127,7 +127,7 @@ SwiftUIのNavigationStackの使い方を公式ドキュメントで調べて
 
 | 症状 | 対処 |
 | --- | --- |
-| `claude mcp list` で `tools fetch failed` | 対応する Xcode アプリを起動する。MCP追加後はセッション再起動（`claude --continue`）で反映 |
+| `claude mcp list` で `tools fetch failed` | 対応する Xcode アプリで何らかのプロジェクト/ワークスペースを開く（起動だけでは不足のことがある）。MCP追加後はセッション再起動（`claude --continue`）で反映 |
 | ツールが session に現れない | MCPは起動時ロード。`claude --continue` で再開 |
 | `xcrun: error: unable to find utility "mcpbridge"` | Xcode 26.3 未満。Xcode を更新 |
 | Beta が使われない | `xcode-beta-tools` が登録済みか確認。Xcode-beta.app を起動。プロンプトに「ベータ」と明示 |
@@ -137,4 +137,4 @@ SwiftUIのNavigationStackの使い方を公式ドキュメントで調べて
 ## 9. 既知の制約
 
 - **最小OSバージョン番号は `DocumentationSearch` の結果に含まれない**ことが多い。スキルは推測で番号を出さず、「検索結果に未掲載」と明記し、Xcode の Quick Help または developer.apple.com の **Availability 欄**での確認を案内します（正確さ優先の意図的な仕様）。
-- `mcpbridge` は対応する Xcode アプリの起動を前提とします。
+- `mcpbridge` は対応する Xcode アプリで**プロジェクト/ワークスペースを開いていること**を前提とします（アプリの起動だけでは接続できないことがある）。
