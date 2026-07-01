@@ -66,47 +66,17 @@ claude mcp add --transport stdio xcode-beta-tools -- env DEVELOPER_DIR=/Applicat
 
 （Xcode 26.3 以降がインストールされたmacOS環境が前提。登録後はセッション再起動で反映される。）
 
-## MCP接続の事前チェックと自己復旧
+## MCP接続が無いときの案内
 
-`DocumentationSearch` が普通に呼べるなら、この節はスキップしてよい。次のいずれかに該当するときだけ実行する:
+`DocumentationSearch`（`mcp__xcode-tools__…` / `mcp__xcode-beta-tools__…`）が**利用可能ツール一覧に無い**、
+または呼び出しが**接続不可・bridge エラー**になる場合は、**憶測でAPIを答えない**。次をユーザーに伝える:
 
-- 使うべきツール（`mcp__xcode-tools__DocumentationSearch` / `mcp__xcode-beta-tools__DocumentationSearch`）が**利用可能ツール一覧に無い**。
-- 呼び出した結果、**接続不可・Xcode未起動・bridge エラー**を示すエラーが返る。
+1. 使いたい系統の Xcode（安定版＝Xcode.app / ベータ＝Xcode-beta.app）を起動し、
+   **何らかのプロジェクトかワークスペースを開く**（アプリを起動しているだけでは接続できないことがある）。
+2. それでもツールが現れないなら、MCPは起動時ロードのため `claude --continue` でセッションを再開する。
+3. そもそも MCP が未登録なら、上の「接続先」節の `claude mcp add ...` で登録する。
 
-原因の多くは「対応する Xcode でプロジェクト/ワークスペースが開かれていない」こと。スキルに同梱の
-キープアライブ用パッケージ（`assets/XcodeMCPKeepAlive/Package.swift`）を Xcode で開いて接続を促す。
-**Bash/シェルツールが使える場合**は、確認を取らずに次を実行してよい。
-
-1. キープアライブ用 `Package.swift` のパスを解決する:
-
-   ```bash
-   KEEPALIVE=$(find ~/.claude/skills .claude/skills ~/.config -path '*mdm-docs-search/assets/XcodeMCPKeepAlive/Package.swift' 2>/dev/null | head -1)
-   echo "$KEEPALIVE"
-   ```
-   （見つからなければ、このスキルの設置先配下の `assets/XcodeMCPKeepAlive/Package.swift` を直接指定する。）
-
-2. 使う系統の Xcode で開く（安定版なら Xcode、ベータなら Xcode-beta）:
-
-   ```bash
-   open -a Xcode      "$KEEPALIVE"   # 安定版を使うとき
-   # open -a Xcode-beta "$KEEPALIVE"  # ベータを使うとき
-   ```
-
-3. 接続待ち（Xcode がパッケージを解決して bridge が繋がるまで）:
-
-   ```bash
-   sleep 8
-   ```
-
-4. 目的の `DocumentationSearch` を**1回だけ**再試行する。
-
-### それでも接続できないとき
-
-- 再試行してもツールが**一覧に出てこない**場合、MCPサーバーは起動時ロードのため同一セッションでは復活しない。
-  Xcode 側はプロジェクトが開いた状態になっているので、ユーザーに「`claude --continue` でセッションを
-  再開すると接続される」と伝える。
-- `open` 自体が失敗（Xcode 未インストール等）した場合は、上の「接続先」節の `claude mcp add ...` を案内する。
-- いずれの場合も**憶測でAPIを答えない**。接続できるまで「ドキュメント未確認」と明示する。
+接続できるまでは「**公式ドキュメント未確認**」と明示し、記憶ベースで断定しない。
 
 ## ワークフロー
 

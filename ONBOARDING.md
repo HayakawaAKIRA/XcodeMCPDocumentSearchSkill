@@ -101,9 +101,6 @@ cp -R apple-docs-search ~/.claude/skills/
 
 導入後、Claude Code を再起動すると `/mdm-docs-search` `/apple-docs-search` として認識されます。
 
-> 各スキルには `assets/XcodeMCPKeepAlive/`（最小の Swift Package）が同梱されています。MCPが未接続のとき、
-> スキルがこれを Xcode で開いて接続を促す**自己復旧**に使います（次節・第8章参照）。コピー時に一緒に入ります。
-
 ---
 
 ## 7. 使い方（正規版 / Beta版の選択）
@@ -128,9 +125,8 @@ SwiftUIのNavigationStackの使い方を公式ドキュメントで調べて
 
 ## 8. トラブルシューティング
 
-スキルは MCP 未接続を検知すると、同梱のキープアライブ用 Swift Package を `open -a Xcode`（またはベータ）で
-開き、数秒待って `DocumentationSearch` を自動で再試行します（**Bash/シェルツールの許可が必要**）。それでも
-ツールが現れない場合は、MCPが起動時ロードのため `claude --continue` でのセッション再開が必要です。
+スキルは MCP 未接続を検知すると、憶測で答えずに対処方法（対応する Xcode でプロジェクト/ワークスペースを開く、
+必要なら `claude --continue` で再開）を案内します。
 
 | 症状 | 対処 |
 | --- | --- |
